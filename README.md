@@ -2,6 +2,10 @@
 
 **Model:** Herhangi bir kanalda (Reddit bugün; Telegram grupları, forumlar ve diğer platformlar sırayla) "aranan ama cevabı olmayan" soruyu tespit et → tek sayfalık gerçek içerik üret → kendi sitende yayınla → reklam ağlarıyla para kazan → sayfayı kanala uygun formatta paylaş. Ayrıntılı strateji: `PLAN.md`.
 
+🌐 **Canlı site:** https://ibrahimirdem.github.io/demand-engine/ — repo: https://github.com/ibrahimirdem/demand-engine (Pages, `main` dalının `docs/` klasöründen servis ediliyor).
+
+**Güncelleme akışı:** içerik değiştir → `node build.mjs` → `git add -A && git commit -m "..." && git push` → Pages ~1 dk içinde otomatik yayınlar.
+
 ## Boru hattı (pipeline)
 
 ```
