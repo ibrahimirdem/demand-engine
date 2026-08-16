@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run Qwen 3.8 27B at 50+ tok/s: Cheapest Hardware That Actually Works (2026)</title>
+<meta name="description" content="A practical, continuously updated guide to the cheapest GPU, CPU+RAM and Mac setups that run Qwen 3.8 27B quantized models at usable speeds, with real token/s numbers and setup notes.">
+<meta name="keywords" content="qwen 3.8 27b, budget gpu, local llm, llama.cpp, rtx 5070, mac mini">
+<link rel="canonical" href="https://SITENIZ.github.io/qwen-27b-budget-hardware/">
+<meta property="og:title" content="Run Qwen 3.8 27B at 50+ tok/s: Cheapest Hardware That Actually Works (2026)">
+<meta property="og:description" content="A practical, continuously updated guide to the cheapest GPU, CPU+RAM and Mac setups that run Qwen 3.8 27B quantized models at usable speeds, with real token/s numbers and setup notes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://SITENIZ.github.io/qwen-27b-budget-hardware/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Run Qwen 3.8 27B at 50+ tok/s: Cheapest Hardware That Actually Works (2026)","description":"A practical, continuously updated guide to the cheapest GPU, CPU+RAM and Mac setups that run Qwen 3.8 27B quantized models at usable speeds, with real token/s numbers and setup notes.","datePublished":"2026-08-16","inLanguage":"en"}</script>
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://SITENIZ.github.io/">← AI Answer Engine</a></div>
+<h1>Run Qwen 3.8 27B at 50+ tok/s: Cheapest Hardware That Actually Works (2026)</h1>
+<p class="meta">2026-08-16 · Local LLM · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>The short answer</h2>
+<p>You do <strong>not</strong> need a $2,000 GPU to run Qwen 3.8 27B at 50+ tokens/s. Three budget routes work today:</p>
+<ul><li><strong>Used 24GB GPU</strong> (RTX 3090) — the sweet spot: full model in VRAM, 40-80 tok/s</li><li><strong>16GB GPU</strong> (RTX 5070 Ti / used 4060 Ti 16GB) — Q4 quant with partial offload, 25-50 tok/s</li><li><strong>Apple Silicon / big-RAM mini PC</strong> — unified memory, slower but silent and cheap to run</li></ul>
+<h2>Real numbers collected from the community (August 2026)</h2>
+<div class="tblwrap"><table><thead><tr><th>Setup</th><th>Quant</th><th>Generation speed</th><th>Notes</th></tr></thead><tbody><tr><td>RTX 3090 24GB</td><td>Q4_K_M</td><td>~40-80 tok/s</td><td>Fits fully in VRAM; used price is the value king</td></tr><tr><td>RTX 5070 Ti 16GB</td><td>Q4_K_XL</td><td>~25-50 tok/s</td><td>16GB is tight; use Q4_K_XL + offload KV cache</td></tr><tr><td>GMKTec EVO-X2 (Ryzen AI Max+ 395, 128GB)</td><td>Q4_K_XL</td><td>9-16 tok/s gen, 70-135 tok/s prefill</td><td>No GPU needed; ~600 tok/s prefill start</td></tr><tr><td>Mac Mini M4 Pro 64GB</td><td>Q4_K_M</td><td>~15-25 tok/s</td><td>Best watts-per-token; runs quiet</td></tr></tbody></table></div>
+<blockquote>These are community-reported figures, not vendor benchmarks. Your numbers will vary with context length and prompt.</blockquote>
+<h2>Route 1 — Used 24GB GPU (best value)</h2>
+<ul><li>Get a used <strong>RTX 3090</strong> (~$500-600 in 2026). 24GB fits Qwen 27B Q4_K_M entirely in VRAM.</li><li>Any 8-core CPU + 32GB system RAM is enough; GPU does the work.</li><li>llama.cpp flags that matter:</li></ul>
+<pre><code>--model qwen3.8-27b-Q4_K_M.gguf -ngl 999
+--cache-type-k q8_0 --cache-type-v q8_0</code></pre>
+<h2>Route 2 — 16GB GPU (tight but works)</h2>
+<ul><li><strong>RTX 5070 Ti 16GB</strong> owners: use <strong>Q4_K_XL</strong> and offload everything (<code>-ngl 999</code>) — the model is ~15GB and fits.</li><li>Keep context ≤ 16K or offload KV cache to RAM if you need long context.</li><li>Expect 25-50 tok/s depending on overclock and power limits.</li></ul>
+<h2>Route 3 — No GPU: unified-memory machines</h2>
+<ul><li><strong>Ryzen AI Max+ 395 mini PCs</strong> (128GB): 9-16 tok/s generation, 70-135 tok/s prompt processing. Community reports 45-73% MTP draft acceptance, which keeps generation usable.</li><li><strong>Mac Mini M4 Pro 64GB</strong>: 15-25 tok/s, nearly silent, ~25W average.</li></ul>
+<h2>Bottom line</h2>
+<div class="tblwrap"><table><thead><tr><th>Budget</th><th>Pick</th><th>Expected tok/s</th></tr></thead><tbody><tr><td>~$500-600</td><td>Used RTX 3090</td><td>40-80</td></tr><tr><td>Have a 5070 Ti already</td><td>Q4_K_XL + full offload</td><td>25-50</td></tr><tr><td>~$800-1000, want silence</td><td>Mac Mini M4 Pro 64GB</td><td>15-25</td></tr><tr><td>~$900, no GPU desk PC</td><td>Ryzen AI Max+ 395 128GB</td><td>9-16</td></tr></tbody></table></div>
+<p>If you only run short prompts and don't mind slower generation, the unified-memory route is the cheapest total cost of ownership — no GPU, no power draw, no resale gamble.</p>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+AI Answer Engine · <a href="https://SITENIZ.github.io/">Ana sayfa</a> · <a href="https://SITENIZ.github.io/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>

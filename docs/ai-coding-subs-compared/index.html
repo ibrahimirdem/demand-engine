@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Math of $20 AI Coding Subscriptions: Codex vs Claude vs DeepSeek (2026)</title>
+<meta name="description" content="Real cost math for AI coding subscriptions: what a heavy agentic month costs on each plan, when flat-rate beats pay-per-token, and the traps nobody mentions (limits, cache hit rate, peak hours).">
+<meta name="keywords" content="ai coding subscription, claude code, codex, kimi code, minimax, glm coding, deepseek">
+<link rel="canonical" href="https://SITENIZ.github.io/ai-coding-subs-compared/">
+<meta property="og:title" content="The Math of $20 AI Coding Subscriptions: Codex vs Claude vs DeepSeek (2026)">
+<meta property="og:description" content="Real cost math for AI coding subscriptions: what a heavy agentic month costs on each plan, when flat-rate beats pay-per-token, and the traps nobody mentions (limits, cache hit rate, peak hours).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://SITENIZ.github.io/ai-coding-subs-compared/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Math of $20 AI Coding Subscriptions: Codex vs Claude vs DeepSeek (2026)","description":"Real cost math for AI coding subscriptions: what a heavy agentic month costs on each plan, when flat-rate beats pay-per-token, and the traps nobody mentions (limits, cache hit rate, peak hours).","datePublished":"2026-08-16","inLanguage":"en"}</script>
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://SITENIZ.github.io/">← AI Answer Engine</a></div>
+<h1>The Math of $20 AI Coding Subscriptions: Codex vs Claude vs DeepSeek (2026)</h1>
+<p class="meta">2026-08-16 · AI Araçları · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>Kısa cevap</h2>
+<p>$20-100'lık AI kodlama abonelikleri ancak <strong>iş yükünüz çok büyükse</strong> mantıklıdır. Topluluk ölçümlerine göre aynı iş, ağır cache kullanan bir harness ile ölçülü (pay-per-token) DeepSeek'te <strong>$13-49</strong>, Claude aboneliklerinde ise <strong>$31-160</strong> arasında seyrediyor. Aboneliğin kazandırdığı şey fiyat değil, <strong>limitlerle baş etmemek</strong>.</p>
+<h2>2026 itibarıyla seçenekler (topluluk verileri)</h2>
+<div class="tblwrap"><table><thead><tr><th>Plan</th><th>Fiyat/ay</th><th>Model(ler)</th><th>Kimin için</th><th>Topluluk notları</th></tr></thead><tbody><tr><td>DeepSeek API (ölçülü)</td><td>~$13-49*</td><td>V4 Pro / Flash</td><td>Ağır cache'li, uzun oturumlar</td><td>*955M cache'li token'lık gerçek bir ay: eski fiyatla $13, yeni fiyatla $38-76</td></tr><tr><td>Claude Pro</td><td>$20</td><td>Sonnet 5 (Claude Code)</td><td>Orta yoğunluk</td><td>Günlük oturum limiti — ağır agent işinde duvara çarpılır</td></tr><tr><td>Claude Max</td><td>$100/200</td><td>Opus 5</td><td>Profesyonel tam zamanlı</td><td>Aynı iş yükü ölçülü olsa $160'a denk gelir</td></tr><tr><td>SuperGrok</td><td>$30</td><td>Grok coding modelleri</td><td>Deneme amaçlı</td><td>Uzun vadeli güvenilirlik kanıtı az</td></tr><tr><td>Kimi Code Allegretto</td><td>$39</td><td>K3</td><td>Maliyet hassas, orta iş</td><td>Kalite tutarsız raporları var</td></tr><tr><td>MiniMax Coding Plan Max</td><td>$50</td><td>MiniMax M-serisi</td><td>Backend/Java işleri</td><td>Rate-limit duvarı bildiren kullanıcılar var</td></tr><tr><td>GLM Coding Plan Pro</td><td>$72-80</td><td>GLM-5.2</td><td>Kurumsal</td><td>En pahalı; Çince içerikte güçlü</td></tr><tr><td>ChatGPT Plus + Codex</td><td>$20</td><td>GPT-5.x Codex</td><td>Ekosistem isteyenler</td><td>Codex oturum kotaları agent işinde sıkışır</td></tr></tbody></table></div>
+<h2>Gerçek maliyet matematiği (bir topluluk vakası)</h2>
+<p>Ağır bir ayın gerçek verileri — 955M cache-hit + 14.7M miss + 4.1M çıktı token'ı:</p>
+<div class="tblwrap"><table><thead><tr><th>Yol</th><th>Aylık maliyet</th></tr></thead><tbody><tr><td>DeepSeek Flash (yeni, off-peak ağırlıklı)</td><td>~$38-49</td></tr><tr><td>DeepSeek Flash (eski fiyat)</td><td>~$13</td></tr><tr><td>Claude Haiku 4.5 eşdeğeri</td><td>~$32</td></tr><tr><td>Claude Sonnet 5 eşdeğeri</td><td>~$64</td></tr><tr><td>Claude Opus 5 eşdeğeri</td><td>~$159</td></tr></tbody></table></div>
+<blockquote>Sonuç: bu iş yükü için abonelik yoksa bile <strong>ölçülü DeepSeek, Opus aboneliğinden ~3-12 kat ucuz</strong>. Aboneliklerin asıl değeri: bütçe öngörülebilirliği + limit yönetimi, birim maliyet değil.</blockquote>
+<h2>Karar ağacı</h2>
+<ul><li><strong>Hafif kullanım</strong> (&lt; 50M token/ay): ölçülü API en ucuz; abonelik gerekmez.</li><li><strong>Ağır + cache yoğun</strong> (uzun repo bağlamı, çok iterasyon): ölçülü DeepSeek Flash + doğru harness (cache hit %99+ tutan) — <a href="/deepseek-price-calculator/" rel="noopener">maliyet hesaplayıcımızla kendi rakamınızı görün</a>.</li><li><strong>Limitsiz uzun oturum şart</strong> ve kalite kritik: Claude Max veya GLM Pro — fiyatı kabul ederek.</li><li><strong>Java/Spring gibi spesifik iş</strong>: MiniMax/Kimi'yi bir aylık testle doğrula; toplulukta &quot;rate-limit duvarı&quot; şikayeti tekrar ediyor.</li></ul>
+<h2>Tuzaklar</h2>
+<ol><li><strong>Abonelik limitleri görünmezdir</strong> — &quot;sınırsız&quot; yazan planlar bile oturum/gün kotaları koyar; agent işinde bu kotalar fark edilmeden tükenir.</li><li><strong>Cache hit oranı fiyattan önemlidir</strong> — aynı token sayısı, hit oranına göre 10 kat farklı fatura üretir. Harness seçimi (dsh, Claude Code, OpenCode) burada belirleyicidir.</li><li><strong>Peak/off-peak</strong> — DeepSeek'te off-peak pencerede çalışmak faturayı yarıya indirir.</li></ol>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+AI Answer Engine · <a href="https://SITENIZ.github.io/">Ana sayfa</a> · <a href="https://SITENIZ.github.io/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>

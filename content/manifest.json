@@ -1,0 +1,44 @@
+{
+  "pages": [
+    {
+      "slug": "qwen-27b-budget-hardware",
+      "title": "Run Qwen 3.8 27B at 50+ tok/s: Cheapest Hardware That Actually Works (2026)",
+      "summary": "A practical, continuously updated guide to the cheapest GPU, CPU+RAM and Mac setups that run Qwen 3.8 27B quantized models at usable speeds, with real token/s numbers and setup notes.",
+      "category": "Local LLM",
+      "keywords": ["qwen 3.8 27b", "budget gpu", "local llm", "llama.cpp", "rtx 5070", "mac mini"],
+      "date": "2026-08-16"
+    },
+    {
+      "slug": "deepseek-price-calculator",
+      "title": "DeepSeek Peak/Off-Peak Cost Calculator (2026 rates)",
+      "summary": "Interactive calculator: enter your cached input, uncached input and output tokens to see your real DeepSeek bill under the new peak/off-peak pricing — for both v4-flash and v4-pro.",
+      "category": "Araçlar",
+      "keywords": ["deepseek pricing", "cost calculator", "peak off-peak", "cache hit", "v4 pro", "v4 flash"],
+      "date": "2026-08-16"
+    },
+    {
+      "slug": "ai-coding-subs-compared",
+      "title": "The Math of $20 AI Coding Subscriptions: Codex vs Claude vs DeepSeek (2026)",
+      "summary": "Real cost math for AI coding subscriptions: what a heavy agentic month costs on each plan, when flat-rate beats pay-per-token, and the traps nobody mentions (limits, cache hit rate, peak hours).",
+      "category": "AI Araçları",
+      "keywords": ["ai coding subscription", "claude code", "codex", "kimi code", "minimax", "glm coding", "deepseek"],
+      "date": "2026-08-16"
+    },
+    {
+      "slug": "apple-silicon-llm-guide",
+      "title": "Running LLMs on Apple Silicon: Best Settings and Real Speeds (2026)",
+      "summary": "Community-verified token/s numbers for every Mac chip, the 5 settings that matter most in llama.cpp, MLX vs llama.cpp, and which Mac to buy for 27B-120B models.",
+      "category": "Local LLM",
+      "keywords": ["apple silicon", "llm inference", "mlx", "llama.cpp", "mac mini", "mac studio", "tok/s"],
+      "date": "2026-08-16"
+    },
+    {
+      "slug": "qwen-27b-model-guide",
+      "title": "Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide",
+      "summary": "Everything about the most talked-about open model of 2026: quant choices and sizes, verified speeds on real hardware, the critical --reasoning-format flag for agents, and a production llama.cpp command.",
+      "category": "Local LLM",
+      "keywords": ["qwen 3.8 27b", "quant guide", "llama.cpp", "reasoning format", "mtp draft", "rtx 3090"],
+      "date": "2026-08-16"
+    }
+  ]
+}

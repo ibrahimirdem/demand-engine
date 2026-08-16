@@ -1,0 +1,6 @@
+# analitik verisi — asla commitleme
+data/
+
+# geçici dosyalar
+*.log
+node_modules/

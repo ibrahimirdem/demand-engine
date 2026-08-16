@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running LLMs on Apple Silicon: Best Settings and Real Speeds (2026)</title>
+<meta name="description" content="Community-verified token/s numbers for every Mac chip, the 5 settings that matter most in llama.cpp, MLX vs llama.cpp, and which Mac to buy for 27B-120B models.">
+<meta name="keywords" content="apple silicon, llm inference, mlx, llama.cpp, mac mini, mac studio, tok/s">
+<link rel="canonical" href="https://SITENIZ.github.io/apple-silicon-llm-guide/">
+<meta property="og:title" content="Running LLMs on Apple Silicon: Best Settings and Real Speeds (2026)">
+<meta property="og:description" content="Community-verified token/s numbers for every Mac chip, the 5 settings that matter most in llama.cpp, MLX vs llama.cpp, and which Mac to buy for 27B-120B models.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://SITENIZ.github.io/apple-silicon-llm-guide/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Running LLMs on Apple Silicon: Best Settings and Real Speeds (2026)","description":"Community-verified token/s numbers for every Mac chip, the 5 settings that matter most in llama.cpp, MLX vs llama.cpp, and which Mac to buy for 27B-120B models.","datePublished":"2026-08-16","inLanguage":"en"}</script>
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://SITENIZ.github.io/">← AI Answer Engine</a></div>
+<h1>Running LLMs on Apple Silicon: Best Settings and Real Speeds (2026)</h1>
+<p class="meta">2026-08-16 · Local LLM · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>Kısa cevap</h2>
+<p>Apple Silicon'da LLM hızını belirleyen tek şey <strong>bellek bant genişliğidir</strong>. O yüzden çip &quot;gücü&quot; değil, RAM miktarı ve bant genişliği önemlidir. 2026 itibarıyla toplulukta doğrulanmış gerçekçi rakamlar aşağıda.</p>
+<h2>Gerçek hız tablosu (topluluk ölçümleri, Ağustos 2026)</h2>
+<div class="tblwrap"><table><thead><tr><th>Cihaz</th><th>Bellek</th><th>Model (quant)</th><th>Üretim hızı</th><th>Not</th></tr></thead><tbody><tr><td>Mac Mini M4 Pro</td><td>64GB</td><td>27B Q4_K_M</td><td>~15-25 tok/s</td><td>En iyi watt/token; sessiz</td></tr><tr><td>Mac Studio M4 Max</td><td>128GB</td><td>70B Q4_K_M</td><td>~8-14 tok/s</td><td>70B'yi tam bellekte tutar</td></tr><tr><td>Mac Studio M3 Ultra</td><td>192GB</td><td>120B+ Q4</td><td>~5-8 tok/s</td><td>Büyük modeller için tek makul seçenek</td></tr><tr><td>MacBook Pro M4 Pro</td><td>48GB</td><td>27B Q4</td><td>~12-20 tok/s</td><td>Taşınabilir; 48GB'ta 27B rahat</td></tr></tbody></table></div>
+<h2>Hızı artıran 5 ayar (llama.cpp)</h2>
+<ol><li><strong>KV cache quant</strong>: <code>--cache-type-k q8_0 --cache-type-v q8_0</code> — hız kaybı neredeyse yok, bellek yarıya iner.</li><li><strong>MTP draft</strong> (<code>--spec-type draft-mtp</code>): toplulukta %45-73 kabul oranı ölçüldü; üretim hızını gözle görülür artırır.</li><li><strong>Doğru quant</strong>: 27B için <code>Q4_K_M</code>; 70B için <code>Q4_K_M</code> veya <code>IQ4_XS</code>; bellek varsa <code>Q5_K_M</code> kaliteyi belirgin iyileştirir.</li><li><strong>Metal optimizasyonu</strong>: <code>-ngl 999</code> ile her şeyi GPU'ya al; <code>--flash-attn</code> büyük bağlamlarda şart.</li><li><strong>Bağlam disiplini</strong>: 32K bağlam 8K'nın ~4 katı işlem demektir; gereksiz bağlam = boşa harcanan bant genişliği.</li></ol>
+<h2>MLX mi llama.cpp mi?</h2>
+<ul><li><strong>MLX</strong> (Apple ekosistemi): kurulumu kolay, Apple öncelikli optimizasyonlar; nicelenmiş modelleri hazır indirilir. Başlangıç için ideal.</li><li><strong>llama.cpp</strong>: daha çok ayar, en iyi uç performans; MTP draft gibi yeni özellikler önce burada.</li><li>İkisi de aynı donanımda birbirine yakın hız verir; fark ayar derinliğindedir.</li></ul>
+<h2>Hangi Mac'i almalı?</h2>
+<ul><li><strong>Sadece 27B-32B çalıştıracaksan</strong>: Mac Mini M4 Pro 64GB — fiyat/performans kralı.</li><li><strong>70B'ye çıkmak istiyorsan</strong>: M4 Max 128GB (Studio).</li><li><strong>120B+ deneysel işler</strong>: M3 Ultra 192GB — pahalı ama tek seçenek.</li></ul>
+<blockquote>Bütçe daha mı kısıtlı? Mac dışı yollar için <a href="/qwen-27b-budget-hardware/" rel="noopener">Qwen 27B'yi ucuza çalıştırma rehberimize</a> bakın — kullanılmış RTX 3090 ve Ryzen AI Max mini PC'ler çoğu senaryoda daha hızlıdır.</blockquote>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+AI Answer Engine · <a href="https://SITENIZ.github.io/">Ana sayfa</a> · <a href="https://SITENIZ.github.io/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>
