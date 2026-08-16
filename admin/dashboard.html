@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cevap Noktası — Admin Panel</title>
+<style>
+  :root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--green:#3fb96a;--border:#2a3040}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+  h1{font-size:1.5rem;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:24px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .card .num{font-size:1.8rem;font-weight:700;color:var(--accent)}
+  .card .lbl{color:var(--muted);font-size:.8rem}
+  h2{font-size:1.05rem;margin:26px 0 12px;color:var(--accent)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+  .bar-row .name{width:90px;color:var(--muted);text-align:right}
+  .bar-track{flex:1;background:#12151d;border-radius:6px;height:22px;overflow:hidden}
+  .bar{height:100%;background:var(--accent);border-radius:6px;min-width:2px}
+  .bar.green{background:var(--green)}
+  .bar-row .val{width:70px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--accent)}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin:14px 0}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .chart .bar{width:70%;border-radius:6px 6px 0 0;min-width:8px}
+  .chart .day{color:var(--muted);font-size:.68rem;margin-top:4px}
+  .chart .cnt{font-size:.7rem;color:var(--text)}
+  .opps{display:flex;gap:12px;flex-wrap:wrap}
+  .opp{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:.9rem}
+  .opp b{color:var(--accent)}
+  .btn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .err{color:#e06c75;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 Cevap Noktası — Admin Panel</h1>
+  <p class="sub">Ziyaretçi istatistikleri · kanal bazlı ölçüm · talep fırsatları · <span id="updated">—</span> · 30 sn'de bir otomatik yenilenir</p>
+
+  <div class="cards">
+    <div class="card"><div class="num" id="cTotal">—</div><div class="lbl">Toplam ziyaret</div></div>
+    <div class="card"><div class="num" id="cToday">—</div><div class="lbl">Bugün</div></div>
+    <div class="card"><div class="num" id="cWeek">—</div><div class="lbl">Son 7 gün</div></div>
+    <div class="card"><div class="num" id="cUptime">—</div><div class="lbl">Sunucu süresi (dk)</div></div>
+  </div>
+
+  <h2>Kanal dağılımı (utm_source)</h2>
+  <div id="sources"></div>
+
+  <h2>Son 7 gün</h2>
+  <div class="chart" id="chart"></div>
+
+  <h2>En çok ziyaret edilen sayfalar</h2>
+  <table>
+    <thead><tr><th>Sayfa</th><th>Ziyaret</th></tr></thead>
+    <tbody id="topPages"></tbody>
+  </table>
+
+  <h2>Talep fırsatları (radar)</h2>
+  <div class="opps" id="opps"></div>
+
+  <button class="btn" onclick="load()">↻ Şimdi yenile</button>
+  <div class="err" id="err"></div>
+</div>
+
+<script>
+(function () {
+  function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('tr-TR') }
+  function bar(pct, green) { return '<div class="bar' + (green ? ' green' : '') + '" style="width:' + Math.max(0.5, pct) + '%"></div>' }
+
+  function render(d) {
+    document.getElementById('updated').textContent = 'son güncelleme: ' + new Date().toLocaleTimeString('tr-TR')
+    document.getElementById('cTotal').textContent = fmt(d.stats.total)
+    document.getElementById('cToday').textContent = fmt(d.today.total)
+    document.getElementById('cWeek').textContent = fmt(d.last7.reduce(function (a, x) { return a + x.total }, 0))
+    document.getElementById('cUptime').textContent = fmt(Math.floor(d.uptime / 60))
+
+    var srcs = document.getElementById('sources')
+    var maxS = d.sources.length ? d.sources[0].hits : 1
+    srcs.innerHTML = d.sources.length
+      ? d.sources.map(function (s) {
+          return '<div class="bar-row"><span class="name">' + escapeHtml(s.source) + '</span><div class="bar-track">' + bar(s.hits / maxS * 100) + '</div><span class="val">' + fmt(s.hits) + '</span></div>'
+        }).join('')
+      : '<p style="color:var(--muted)">Henüz veri yok.</p>'
+
+    var ch = document.getElementById('chart')
+    var maxD = d.last7.reduce(function (a, x) { return Math.max(a, x.total) }, 1)
+    ch.innerHTML = d.last7.map(function (x) {
+      return '<div class="col"><span class="cnt">' + (x.total || '') + '</span><div class="bar" style="height:' + Math.max(2, x.total / maxD * 90) + '%"></div><span class="day">' + x.day.slice(5) + '</span></div>'
+    }).join('')
+
+    var tp = document.getElementById('topPages')
+    tp.innerHTML = d.topPages.length
+      ? d.topPages.slice(0, 10).map(function (p) { return '<tr><td>' + escapeHtml(p.page) + '</td><td>' + fmt(p.hits) + '</td></tr>' }).join('')
+      : '<tr><td colspan="2" style="color:var(--muted)">Henüz veri yok.</td></tr>'
+
+    var opps = document.getElementById('opps')
+    opps.innerHTML = '<div class="opp">Reddit radarı: <b>' + d.opportunities.reddit + '</b> fırsat</div>' +
+      '<div class="opp">Telegram radarı: <b>' + d.opportunities.telegram + '</b> fırsat</div>'
+  }
+
+  function load() {
+    var err = document.getElementById('err')
+    err.textContent = ''
+    fetch('/api/overview', { headers: { 'X-Admin-Key': sessionStorage.getItem('adminKey') || '' } })
+      .then(function (r) {
+        if (r.status === 401) {
+          err.textContent = 'Şifre gerekli — bu sayfayı /admin?key=ŞİFREN ile açın (config.json > adminToken)'
+          throw new Error('yetkisiz')
+        }
+        return r.json()
+      })
+      .then(render)
+      .catch(function (e) {
+        if (e.message !== 'yetkisiz') err.textContent = 'Veri alınamadı: ' + e.message + ' (backend bu sunucuda çalışıyor mu?)'
+      })
+  }
+
+  // Giriş anahtarı: ?key=... ile gelindiyse sakla ve adres çubuğundan temizle (başlıkla taşınır)
+  ;(function () {
+    var key = new URLSearchParams(location.search).get('key')
+    if (key) {
+      sessionStorage.setItem('adminKey', key)
+      history.replaceState(null, '', location.pathname)
+    }
+  })()
+
+  function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+
+  load()
+  setInterval(load, 30000)
+})()
+</script>
+</body>
+</html>

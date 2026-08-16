@@ -3,5 +3,16 @@
   "siteUrl": "https://cevapnokta.com",
   "domain": "cevapnokta.com",
   "tagline": "Toplulukta en çok sorulan sorulara hızlı, ölçülü cevaplar",
-  "adScript": ""
+  "adScript": "",
+  "verification": {
+    "meta": "",
+    "fileName": "",
+    "fileContent": ""
+  },
+  "adminToken": "jickqcyfr38yu597dhbieh3nv9vuae6bjxhmwu53",
+  "telegram": {
+    "channels": ["durov", "deepseek_ai"],
+    "botToken": "",
+    "channelId": ""
+  }
 }

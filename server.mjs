@@ -28,6 +28,11 @@ const STATS_FILE = path.join(DATA_DIR, 'stats.json')
 const port = Number(process.argv[process.argv.indexOf('--port') + 1]) || 8787
 const log = (...a) => console.log(`[server] ${new Date().toISOString().slice(11, 19)}`, ...a)
 
+// Admin panel ayarı: config.json > adminToken doluysa /admin şifre ister (tünel ile dışa açıkken gerekli)
+// Not: BOM'lu UTF-8 dosyalara karşı bağışıklık için \uFEFF sıyrılır.
+let adminToken = ''
+try { adminToken = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8').replace(/^\uFEFF/, '')).adminToken || '' } catch { /* yoksa şifresiz (yalnızca localhost kullanımı) */ }
+
 fs.mkdirSync(DATA_DIR, { recursive: true })
 
 // ---------------- istatistik durumu ----------------
@@ -112,6 +117,18 @@ function sendJson(res, code, obj) {
   res.end(body)
 }
 
+// Admin koruması: config.adminToken doluysa /admin + istatistik uçları şifre ister.
+// Kabul: ?key=<token> sorgu parametresi veya X-Admin-Key başlığı (dashboard başlığı kullanır).
+function adminAuthed(req, u) {
+  if (!adminToken) return true
+  return u.searchParams.get('key') === adminToken || req.headers['x-admin-key'] === adminToken
+}
+
+function denyAdmin(res) {
+  res.writeHead(401, { 'Content-Type': 'text/plain; charset=utf-8' })
+  res.end('Yetkisiz — /admin?key=<adminToken> ile girin (config.json > adminToken)')
+}
+
 async function readBody(req) {
   const chunks = []
   for await (const c of req) chunks.push(c)
@@ -155,6 +172,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (u.pathname === '/api/stats' && req.method === 'GET') {
+      if (!adminAuthed(req, u)) { denyAdmin(res); return }
       sendJson(res, 200, stats)
       return
     }
@@ -172,6 +190,50 @@ const server = http.createServer(async (req, res) => {
 
     if (u.pathname === '/api/health' && req.method === 'GET') {
       sendJson(res, 200, { ok: true, total: stats.total, uptime: Math.round(process.uptime()) })
+      return
+    }
+
+    // Admin panel: /admin (config.adminToken doluysa ?key=<token> veya X-Admin-Key başlığı gerekir)
+    if (u.pathname === '/admin' && req.method === 'GET') {
+      if (!adminAuthed(req, u)) { denyAdmin(res); return }
+      const html = fs.readFileSync(path.join(__dirname, 'admin', 'dashboard.html'), 'utf8')
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
+      res.end(html)
+      return
+    }
+
+    // Dashboard verisi: istatistik + fırsatlar tek istekte (şifre korumalı)
+    if (u.pathname === '/api/overview' && req.method === 'GET') {
+      if (!adminAuthed(req, u)) { denyAdmin(res); return }
+      const agg = (map) => {
+        const out = {}
+        for (const day of Object.values(map)) for (const [k, v] of Object.entries(day)) out[k] = (out[k] || 0) + v
+        return out
+      }
+      const pagesAgg = agg(stats.pages)
+      const sourcesAgg = agg(stats.sources)
+      const topPages = Object.entries(pagesAgg).sort((a, b) => b[1] - a[1]).map(([page, hits]) => ({ page, hits }))
+      const sources = Object.entries(sourcesAgg).sort((a, b) => b[1] - a[1]).map(([source, hits]) => ({ source, hits }))
+      const todayKey = new Date().toISOString().slice(0, 10)
+      const last7 = []
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10)
+        last7.push({ day: d, total: (stats.days[d] && stats.days[d].total) || 0 })
+      }
+      const today = stats.days[todayKey] || { total: 0 }
+      let oppReddit = 0
+      let oppTelegram = 0
+      try { oppReddit = JSON.parse(fs.readFileSync(path.join(__dirname, 'opportunities.json'), 'utf8')).length } catch { /* yok */ }
+      try { oppTelegram = JSON.parse(fs.readFileSync(path.join(__dirname, 'telegram-opportunities.json'), 'utf8')).length } catch { /* yok */ }
+      sendJson(res, 200, {
+        stats,
+        today,
+        last7,
+        topPages,
+        sources,
+        opportunities: { reddit: oppReddit, telegram: oppTelegram },
+        uptime: Math.round(process.uptime()),
+      })
       return
     }
 

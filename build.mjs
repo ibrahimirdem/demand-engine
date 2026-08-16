@@ -172,6 +172,7 @@ function pageHtml(page, bodyHtml, config, frontendJs) {
 <meta property="og:url" content="${url}">
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":${JSON.stringify(page.title)},"description":${JSON.stringify(page.summary)},"datePublished":${JSON.stringify(page.date)},"inLanguage":"en"}</script>
+${config.verification?.meta || ''}
 <style>${CSS}</style>
 </head>
 <body>
@@ -257,6 +258,11 @@ ${manifest.pages.map((p) => `  <url><loc>${config.siteUrl}/${p.slug}/</loc><last
 fs.writeFileSync(path.join(siteDir, 'sitemap.xml'), sitemap, 'utf8')
 fs.writeFileSync(path.join(siteDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`, 'utf8')
 if (config.domain) fs.writeFileSync(path.join(siteDir, 'CNAME'), config.domain + '\n', 'utf8')
+// Reklam ağı site doğrulaması: ağ "dosyayı site köküne yükle" derse buradan çıkar
+if (config.verification?.fileName && config.verification.fileContent) {
+  fs.writeFileSync(path.join(siteDir, config.verification.fileName), config.verification.fileContent, 'utf8')
+  log(`ok   doğrulama dosyası: /${config.verification.fileName}`)
+}
 fs.writeFileSync(path.join(siteDir, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404 — Bulunamadı</title><style>${CSS}</style></head><body><div class="wrap"><h1>404</h1><p>Sayfa bulunamadı. <a href="${config.siteUrl}/" style="color:var(--accent)">Ana sayfa</a></p></div></body></html>`, 'utf8')
 
 log(`---`)

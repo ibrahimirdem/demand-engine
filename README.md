@@ -27,14 +27,17 @@
 
 ```
 PLAN.md          ← amaç, link stratejisi, performans bütçesi, yol haritası
-config.json      ← site adı/URL + reklam script'i (tek nokta yönetim)
+config.json      ← site adı/URL + reklam script'i + telegram ayarları
 content/         ← KAYNAK: manifest.json (meta) + <slug>.md (içerik)
 src/frontend.js  ← satır içi gömülen frontend (analitik ping, paylaş butonu, hub arama)
 build.mjs        ← derleyici (mini markdown, şablon, sitemap)
 server.mjs       ← backend: statik servis + /api/hit + /api/stats + /api/opportunities
 scanner.mjs      ← Reddit talep radarı
+telegram-radar.mjs   ← Telegram kamu kanallarından talep sinyali tarar (t.me/s/)
+telegram-sender.mjs  ← hazır mesajları kendi Telegram kanalına gönderir (Bot API)
 data/            ← hits.jsonl (ham kayıt) + stats.json (önbellek)
-site/            ← ÇIKTI: deploy edilecek statik site
+docs/            ← ÇIKTI: deploy edilecek statik site (GitHub Pages: /docs)
+shares/          ← paylaşım kitleri (Reddit yorumları + Telegram mesajları)
 ```
 
 ## Çalıştırma
