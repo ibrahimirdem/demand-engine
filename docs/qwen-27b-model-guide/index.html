@@ -6,11 +6,11 @@
 <title>Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide</title>
 <meta name="description" content="Everything about the most talked-about open model of 2026: quant choices and sizes, verified speeds on real hardware, the critical --reasoning-format flag for agents, and a production llama.cpp command.">
 <meta name="keywords" content="qwen 3.8 27b, quant guide, llama.cpp, reasoning format, mtp draft, rtx 3090">
-<link rel="canonical" href="https://ibrahimirdem.github.io/demand-engine/qwen-27b-model-guide/">
+<link rel="canonical" href="https://cevapnokta.com/qwen-27b-model-guide/">
 <meta property="og:title" content="Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide">
 <meta property="og:description" content="Everything about the most talked-about open model of 2026: quant choices and sizes, verified speeds on real hardware, the critical --reasoning-format flag for agents, and a production llama.cpp command.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://ibrahimirdem.github.io/demand-engine/qwen-27b-model-guide/">
+<meta property="og:url" content="https://cevapnokta.com/qwen-27b-model-guide/">
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide","description":"Everything about the most talked-about open model of 2026: quant choices and sizes, verified speeds on real hardware, the critical --reasoning-format flag for agents, and a production llama.cpp command.","datePublished":"2026-08-16","inLanguage":"en"}</script>
 <style>
@@ -54,7 +54,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 <div class="wrap">
-<div class="breadcrumb"><a href="https://ibrahimirdem.github.io/demand-engine/">← AI Answer Engine</a></div>
+<div class="breadcrumb"><a href="https://cevapnokta.com/">← Cevap Noktası</a></div>
 <h1>Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide</h1>
 <p class="meta">2026-08-16 · Local LLM · Güncellenmiş içerik</p>
 <button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
@@ -63,7 +63,7 @@ footer a{color:var(--muted)}
 <h2>Quant seçimi (en önemli karar)</h2>
 <div class="tblwrap"><table><thead><tr><th>Quant</th><th>Boyut</th><th>16GB VRAM'e sığar mı?</th><th>Kalite notu</th></tr></thead><tbody><tr><td>Q4_K_XL</td><td>~14.5GB</td><td>✅ Evet (5070 Ti / 4060 Ti 16GB)</td><td>Günlük kullanım için yeterli</td></tr><tr><td>Q4_K_M</td><td>~15.5GB</td><td>⚠️ Sınırda</td><td>En iyi boyut/kalite dengesi</td></tr><tr><td>Q5_K_M</td><td>~18GB</td><td>❌ 24GB gerekir</td><td>Gözle görülür kalite artışı</td></tr><tr><td>Q8_0</td><td>~29GB</td><td>❌ 32GB+ gerekir</td><td>Referans düzeyine en yakın</td></tr></tbody></table></div>
 <h2>Topluluktan doğrulanmış hız verileri</h2>
-<ul><li><strong>RTX 3090 (24GB) + Q4_K_M</strong>: 40-80 tok/s üretim — tam VRAM.</li><li><strong>Ryzen AI Max+ 395 (128GB, GPU'suz)</strong>: 9-16 tok/s üretim, 70-135 tok/s prefill; MTP draft kabulü %45-73.</li><li><strong>RTX 5070 Ti (16GB) + Q4_K_XL</strong>: 25-50 tok/s.</li><li>Donanım detayları için: <a href="https://ibrahimirdem.github.io/demand-engine/qwen-27b-budget-hardware/" rel="noopener">bütçe donanım rehberimiz</a>.</li></ul>
+<ul><li><strong>RTX 3090 (24GB) + Q4_K_M</strong>: 40-80 tok/s üretim — tam VRAM.</li><li><strong>Ryzen AI Max+ 395 (128GB, GPU'suz)</strong>: 9-16 tok/s üretim, 70-135 tok/s prefill; MTP draft kabulü %45-73.</li><li><strong>RTX 5070 Ti (16GB) + Q4_K_XL</strong>: 25-50 tok/s.</li><li>Donanım detayları için: <a href="https://cevapnokta.com/qwen-27b-budget-hardware/" rel="noopener">bütçe donanım rehberimiz</a>.</li></ul>
 <h2>Ajan kullanımı için kritik ayar</h2>
 <p>Modelin reasoning formatı DeepSeek tarzıdır. Agent harness'larında (dsh, Claude Code, OpenCode) şu flag'i mutlaka kullanın:</p>
 <pre><code>--reasoning-format deepseek --jinja</code></pre>
@@ -81,7 +81,7 @@ footer a{color:var(--muted)}
 <ul><li>✅ <strong>İçin</strong>: 16-24GB VRAM'i olanlar; ajan işlerinde kaliteli açık model isteyenler; maliyet hassas kullanıcılar.</li><li>❌ <strong>Değil</strong>: 8GB VRAM altı (acı verir); %100 kapalı ekosistemde kalmak isteyenler; çok büyük kod tabanı bağlamı (&gt;32K) gereken işler.</li></ul>
 <div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
 <footer>
-AI Answer Engine · <a href="https://ibrahimirdem.github.io/demand-engine/">Ana sayfa</a> · <a href="https://ibrahimirdem.github.io/demand-engine/sitemap.xml">Sitemap</a><br>
+Cevap Noktası · <a href="https://cevapnokta.com/">Ana sayfa</a> · <a href="https://cevapnokta.com/sitemap.xml">Sitemap</a><br>
 Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
 </footer>
 </div>
