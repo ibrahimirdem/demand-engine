@@ -40,7 +40,7 @@
     document.body.removeChild(ta)
   }
 
-  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele (kategori gruplu)
   var searchBox = document.getElementById('searchBox')
   var indexEl = document.getElementById('pageIndex')
   if (searchBox && indexEl) {
@@ -49,13 +49,31 @@
     var listEl = document.getElementById('pageList')
     var render = function (filter) {
       var f = (filter || '').toLowerCase().trim()
-      var html = ''
-      pages.forEach(function (p) {
-        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
-        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
-          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      var filtered = pages.filter(function (p) {
+        if (!f) return true
+        return (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ') + ' ' + (p.category || '')).toLowerCase().indexOf(f) !== -1
       })
-      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+      if (!filtered.length) {
+        if (listEl) listEl.innerHTML = '<p style="color:var(--muted)">Sonuç yok.</p>'
+        return
+      }
+      var cats = []
+      filtered.forEach(function (p) {
+        if (cats.indexOf(p.category) === -1) cats.push(p.category)
+      })
+      var html = ''
+      cats.forEach(function (cat) {
+        var items = filtered.filter(function (p) { return p.category === cat })
+        html += '<div class="cat">' + escapeHtml(cat) + ' <span style="color:var(--border2)">' + items.length + '</span></div>'
+        items.forEach(function (p) {
+          html += '<div class="card">' +
+            '<div class="row" style="margin-top:0"><span class="badge">' + escapeHtml(p.category) + '</span></div>' +
+            '<a class="t" href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+            '<p class="s">' + escapeHtml(p.summary) + '</p>' +
+            '</div>'
+        })
+      })
+      if (listEl) listEl.innerHTML = html
     }
     searchBox.addEventListener('input', function () { render(searchBox.value) })
     render('')

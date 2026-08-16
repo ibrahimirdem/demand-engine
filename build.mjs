@@ -2,7 +2,7 @@
 /**
  * build.mjs — Demand Engine derleyici (bağımlılıksız)
  *
- * content/manifest.json + content/<slug>.md  →  site/  (statik, hızlı, ölçeklenebilir)
+ * content/manifest.json + content/<slug>.md  →  docs/  (statik, hızlı, ölçeklenebilir)
  *
  * Çıktılar:
  *   site/<slug>/index.html   (her sayfa)
@@ -116,43 +116,74 @@ function mdToHtml(md) {
 
 // ---------------- şablon ----------------
 const CSS = `
-:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+:root{--bg:#0b0e14;--card:#141a28;--card2:#1b2334;--text:#eef1f7;--muted:#97a2b8;--accent:#4f8cff;--accent2:#8b5cf6;--green:#34d399;--border:#222b3e;--border2:#2d3a55}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
-.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-.breadcrumb a{color:var(--muted);text-decoration:none}
-h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
-.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
-h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
-h3{font-size:1.05rem;margin:20px 0 8px}
-p{margin:10px 0}
-ul,ol{padding-left:24px;margin:10px 0}
-li{margin:6px 0}
-code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
-pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
-pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
-blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
-.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-td{white-space:normal}
-th{background:var(--card);color:var(--accent)}
-tr:last-child td{border-bottom:0}
-.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
-footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
-footer a{color:var(--muted)}
-.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
-.card a{color:var(--accent)}
-.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
-.sharebtn:hover{border-color:var(--accent)}
-.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:radial-gradient(1100px 480px at 88% -8%,rgba(139,92,246,.16),transparent 60%),radial-gradient(900px 420px at -8% 0%,rgba(79,140,255,.12),transparent 55%),var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+::selection{background:rgba(79,140,255,.35)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 84px}
+.logo{display:inline-block;vertical-align:-4px;margin-right:8px}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.breadcrumb a:hover{color:var(--accent)}
+h1{font-size:clamp(1.45rem,4.2vw,2.1rem);line-height:1.28;letter-spacing:-.01em;margin:6px 0 14px}
+h1::after{content:'';display:block;width:64px;height:3px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:30px;font-size:.82rem;color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:#cfe0ff;background:linear-gradient(135deg,rgba(79,140,255,.18),rgba(139,92,246,.18));border:1px solid rgba(79,140,255,.35)}
+.dot{color:var(--border2)}
+h2{font-size:1.22rem;margin:34px 0 12px;letter-spacing:-.01em}
+h3{font-size:1.04rem;margin:24px 0 8px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+ul,ol{padding-left:26px;margin:12px 0}
+li{margin:7px 0}
+li::marker{color:var(--accent2)}
+code{background:#0e1320;border:1px solid var(--border);border-radius:5px;padding:1.5px 7px;font-size:.88em;color:#9ecbff}
+pre{position:relative;background:#0e1320;border:1px solid var(--border);border-radius:12px;padding:38px 16px 14px;overflow-x:auto;margin:16px 0}
+pre::before{content:'';position:absolute;top:12px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 0 #febc2e,36px 0 0 #28c840}
+pre code{border:0;padding:0;background:none;font-size:.84rem;line-height:1.6}
+blockquote{border-left:3px solid var(--accent);padding:12px 18px;margin:16px 0;background:linear-gradient(90deg,rgba(79,140,255,.07),transparent);border-radius:0 12px 12px 0;color:#c3cbd9}
+.tblwrap{overflow-x:auto;margin:18px 0;border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--card2);color:#cfe0ff;font-weight:600;white-space:nowrap}
+td{color:#d5dbe7}
+tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+tbody tr:hover{background:rgba(79,140,255,.05)}
+tbody tr:last-child td{border-bottom:0}
+.ad{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;min-height:96px;display:flex;align-items:center;justify-content:center;margin:28px 0;overflow:hidden}
+.ad::before{content:'REKLAM ALANI';position:absolute;top:6px;right:10px;font-size:.62rem;letter-spacing:.08em;color:#3d4a66}
+.ad::after{content:'';position:absolute;inset:0;background:radial-gradient(500px 200px at 50% 0%,rgba(79,140,255,.05),transparent)}
+.sharebtn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 18px;font-size:.85rem;font-weight:600;cursor:pointer;margin:0 0 26px;box-shadow:0 4px 14px rgba(79,140,255,.28);transition:transform .12s,box-shadow .12s}
+.sharebtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,140,255,.38)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:13px 18px;font-size:1rem;margin:18px 0 26px;transition:border-color .15s}
 .searchbar:focus{outline:none;border-color:var(--accent)}
-.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
-.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
-.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
-.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+.hero{padding:30px 0 6px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+.hero h1::after{width:84px;height:4px}
+.hero p{color:var(--muted);font-size:1rem;max-width:560px}
+.hero .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--muted);font-size:.85rem;letter-spacing:.02em}
+.cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.cat::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:12px 0;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.card a.t{font-size:1.02rem;font-weight:600;color:var(--text)}
+.card a.t:hover{color:var(--accent);text-decoration:none}
+.card .s{color:var(--muted);font-size:.86rem;margin-top:7px}
+.card .row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:18px 0}
+.tool label{display:block;color:var(--muted);font-size:.82rem;margin:14px 0 5px}
+.tool input,.tool select{width:100%;background:#0e1320;border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px 13px;font-size:1rem;font-family:inherit}
+.tool input:focus,.tool select:focus{outline:none;border-color:var(--accent)}
+.tool .result{font-size:1.45rem;font-weight:700;margin-top:18px;min-height:2.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:64px;padding-top:24px;border-top:1px solid var(--border);line-height:2}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--accent)}
+@media (max-width:520px){.wrap{padding:20px 16px 64px}pre{font-size:.8rem}}
 `
+// Kaynak okunabilir kalsın; derlemede CSS sıkıştırılır (boşluklar silinir) → sayfa boyutu düşer
+const CSS_MIN = CSS.replace(/\n/g, '').replace(/\s{2,}/g, ' ').replace(/: /g, ':').trim()
 
 function pageHtml(page, bodyHtml, config, frontendJs) {
   const url = `${config.siteUrl}/${page.slug}/`
@@ -173,16 +204,20 @@ function pageHtml(page, bodyHtml, config, frontendJs) {
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":${JSON.stringify(page.title)},"description":${JSON.stringify(page.summary)},"datePublished":${JSON.stringify(page.date)},"inLanguage":"en"}</script>
 ${config.verification?.meta || ''}
-<style>${CSS}</style>
+<style>${CSS_MIN}</style>
 </head>
 <body>
 <div class="wrap">
-<div class="breadcrumb"><a href="${config.siteUrl}/">← ${esc(config.siteName)}</a></div>
+<div class="breadcrumb">
+<svg class="logo" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path fill="url(#lg)" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+<a href="${config.siteUrl}/">${esc(config.siteName)}</a>
+<span class="dot">/</span><span>${esc(page.category)}</span>
+</div>
 <h1>${esc(page.title)}</h1>
-<p class="meta">${page.date} · ${esc(page.category)} · Güncellenmiş içerik</p>
-<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<p class="meta"><span class="badge">${esc(page.category)}</span><span>${page.date}</span><span class="dot">·</span><span>Topluluk talebinden derlenen içerik</span></p>
+<button id="shareBtn" class="sharebtn">↗ Bağlantıyı kopyala</button>
 ${bodyHtml}
-<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<div class="ad"></div>
 <footer>
 ${esc(config.siteName)} · <a href="${config.siteUrl}/">Ana sayfa</a> · <a href="${config.siteUrl}/sitemap.xml">Sitemap</a><br>
 Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
@@ -200,9 +235,10 @@ function hubHtml(categories, config, frontendJs) {
   const index = []
   for (const cat of Object.keys(categories)) {
     for (const p of categories[cat]) {
-      index.push({ title: p.title, summary: p.summary, keywords: p.keywords || [], url: `${config.siteUrl}/${p.slug}/` })
+      index.push({ title: p.title, summary: p.summary, keywords: p.keywords || [], category: cat, url: `${config.siteUrl}/${p.slug}/` })
     }
   }
+  const total = index.length
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -211,15 +247,21 @@ function hubHtml(categories, config, frontendJs) {
 <title>${esc(config.siteName)} — ${esc(config.tagline)}</title>
 <meta name="description" content="${esc(config.tagline)}">
 <meta name="robots" content="index, follow">
-<style>${CSS}</style>
+<style>${CSS_MIN}</style>
 </head>
 <body>
 <div class="wrap">
-<h1>${esc(config.siteName)}</h1>
-<p class="meta">${esc(config.tagline)}</p>
-<input id="searchBox" class="searchbar" type="search" placeholder="Sayfalarda ara…" aria-label="Ara">
+<div class="hero">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path fill="url(#lg)" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    ${esc(config.siteName)}
+  </div>
+  <h1>${esc(config.tagline)}</h1>
+  <p>${total} rehber · Toplulukta en çok sorulan sorulardan derlenir · Haftalık güncellenir</p>
+</div>
+<input id="searchBox" class="searchbar" type="search" placeholder="Sayfalarda ara… (örn. qwen, fiyat, bellek)" aria-label="Ara">
 <div id="pageList"></div>
-<footer>${esc(config.siteName)}</footer>
+<footer>${esc(config.siteName)} · <a href="${config.siteUrl}/sitemap.xml">Sitemap</a></footer>
 </div>
 <script type="application/json" id="pageIndex">${JSON.stringify(index)}</script>
 ${config.adScript || ''}
@@ -263,7 +305,7 @@ if (config.verification?.fileName && config.verification.fileContent) {
   fs.writeFileSync(path.join(siteDir, config.verification.fileName), config.verification.fileContent, 'utf8')
   log(`ok   doğrulama dosyası: /${config.verification.fileName}`)
 }
-fs.writeFileSync(path.join(siteDir, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404 — Bulunamadı</title><style>${CSS}</style></head><body><div class="wrap"><h1>404</h1><p>Sayfa bulunamadı. <a href="${config.siteUrl}/" style="color:var(--accent)">Ana sayfa</a></p></div></body></html>`, 'utf8')
+fs.writeFileSync(path.join(siteDir, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404 — Bulunamadı</title><style>${CSS_MIN}</style></head><body><div class="wrap"><h1>404</h1><p>Sayfa bulunamadı. <a href="${config.siteUrl}/" style="color:var(--accent)">Ana sayfa</a></p></div></body></html>`, 'utf8')
 
 log(`---`)
 log(`sayfa: ${manifest.pages.length} · ortalama ${(totalBytes / Math.max(1, manifest.pages.length) / 1024).toFixed(1)} KB/sayfa · toplam ${(totalBytes / 1024).toFixed(1)} KB`)

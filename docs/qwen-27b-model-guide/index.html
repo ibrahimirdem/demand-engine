@@ -14,51 +14,18 @@
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide","description":"Everything about the most talked-about open model of 2026: quant choices and sizes, verified speeds on real hardware, the critical --reasoning-format flag for agents, and a production llama.cpp command.","datePublished":"2026-08-16","inLanguage":"en"}</script>
 
-<style>
-:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
-.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-.breadcrumb a{color:var(--muted);text-decoration:none}
-h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
-.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
-h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
-h3{font-size:1.05rem;margin:20px 0 8px}
-p{margin:10px 0}
-ul,ol{padding-left:24px;margin:10px 0}
-li{margin:6px 0}
-code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
-pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
-pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
-blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
-.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-td{white-space:normal}
-th{background:var(--card);color:var(--accent)}
-tr:last-child td{border-bottom:0}
-.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
-footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
-footer a{color:var(--muted)}
-.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
-.card a{color:var(--accent)}
-.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
-.sharebtn:hover{border-color:var(--accent)}
-.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
-.searchbar:focus{outline:none;border-color:var(--accent)}
-.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
-.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
-.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
-.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
-</style>
+<style>:root{--bg:#0b0e14;--card:#141a28;--card2:#1b2334;--text:#eef1f7;--muted:#97a2b8;--accent:#4f8cff;--accent2:#8b5cf6;--green:#34d399;--border:#222b3e;--border2:#2d3a55}*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:radial-gradient(1100px 480px at 88% -8%,rgba(139,92,246,.16),transparent 60%),radial-gradient(900px 420px at -8% 0%,rgba(79,140,255,.12),transparent 55%),var(--bg);color:var(--text);line-height:1.7;min-height:100vh}::selection{background:rgba(79,140,255,.35)}.wrap{max-width:860px;margin:0 auto;padding:28px 20px 84px}.logo{display:inline-block;vertical-align:-4px;margin-right:8px}.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:6px}.breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}.breadcrumb a:hover{color:var(--accent)}h1{font-size:clamp(1.45rem,4.2vw,2.1rem);line-height:1.28;letter-spacing:-.01em;margin:6px 0 14px}h1::after{content:'';display:block;width:64px;height:3px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:30px;font-size:.82rem;color:var(--muted)}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:#cfe0ff;background:linear-gradient(135deg,rgba(79,140,255,.18),rgba(139,92,246,.18));border:1px solid rgba(79,140,255,.35)}.dot{color:var(--border2)}h2{font-size:1.22rem;margin:34px 0 12px;letter-spacing:-.01em}h3{font-size:1.04rem;margin:24px 0 8px}p{margin:12px 0}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}ul,ol{padding-left:26px;margin:12px 0}li{margin:7px 0}li::marker{color:var(--accent2)}code{background:#0e1320;border:1px solid var(--border);border-radius:5px;padding:1.5px 7px;font-size:.88em;color:#9ecbff}pre{position:relative;background:#0e1320;border:1px solid var(--border);border-radius:12px;padding:38px 16px 14px;overflow-x:auto;margin:16px 0}pre::before{content:'';position:absolute;top:12px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 0 #febc2e,36px 0 0 #28c840}pre code{border:0;padding:0;background:none;font-size:.84rem;line-height:1.6}blockquote{border-left:3px solid var(--accent);padding:12px 18px;margin:16px 0;background:linear-gradient(90deg,rgba(79,140,255,.07),transparent);border-radius:0 12px 12px 0;color:#c3cbd9}.tblwrap{overflow-x:auto;margin:18px 0;border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border)}th{background:var(--card2);color:#cfe0ff;font-weight:600;white-space:nowrap}td{color:#d5dbe7}tbody tr:nth-child(even){background:rgba(255,255,255,.015)}tbody tr:hover{background:rgba(79,140,255,.05)}tbody tr:last-child td{border-bottom:0}.ad{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;min-height:96px;display:flex;align-items:center;justify-content:center;margin:28px 0;overflow:hidden}.ad::before{content:'REKLAM ALANI';position:absolute;top:6px;right:10px;font-size:.62rem;letter-spacing:.08em;color:#3d4a66}.ad::after{content:'';position:absolute;inset:0;background:radial-gradient(500px 200px at 50% 0%,rgba(79,140,255,.05),transparent)}.sharebtn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 18px;font-size:.85rem;font-weight:600;cursor:pointer;margin:0 0 26px;box-shadow:0 4px 14px rgba(79,140,255,.28);transition:transform .12s,box-shadow .12s}.sharebtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,140,255,.38)}.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:13px 18px;font-size:1rem;margin:18px 0 26px;transition:border-color .15s}.searchbar:focus{outline:none;border-color:var(--accent)}.hero{padding:30px 0 6px}.hero h1{font-size:clamp(1.7rem,5vw,2.4rem)}.hero h1::after{width:84px;height:4px}.hero p{color:var(--muted);font-size:1rem;max-width:560px}.hero .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--muted);font-size:.85rem;letter-spacing:.02em}.cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:30px 0 12px;display:flex;align-items:center;gap:10px}.cat::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:12px 0;transition:border-color .15s,transform .15s}.card:hover{border-color:var(--border2);transform:translateY(-1px)}.card a.t{font-size:1.02rem;font-weight:600;color:var(--text)}.card a.t:hover{color:var(--accent);text-decoration:none}.card .s{color:var(--muted);font-size:.86rem;margin-top:7px}.card .row{display:flex;align-items:center;gap:8px;margin-top:10px}.tool{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:18px 0}.tool label{display:block;color:var(--muted);font-size:.82rem;margin:14px 0 5px}.tool input,.tool select{width:100%;background:#0e1320;border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px 13px;font-size:1rem;font-family:inherit}.tool input:focus,.tool select:focus{outline:none;border-color:var(--accent)}.tool .result{font-size:1.45rem;font-weight:700;margin-top:18px;min-height:2.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:64px;padding-top:24px;border-top:1px solid var(--border);line-height:2}footer a{color:var(--muted)}footer a:hover{color:var(--accent)}@media (max-width:520px){.wrap{padding:20px 16px 64px}pre{font-size:.8rem}}</style>
 </head>
 <body>
 <div class="wrap">
-<div class="breadcrumb"><a href="https://cevapnokta.com/">← Cevap Noktası</a></div>
+<div class="breadcrumb">
+<svg class="logo" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path fill="url(#lg)" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+<a href="https://cevapnokta.com/">Cevap Noktası</a>
+<span class="dot">/</span><span>Local LLM</span>
+</div>
 <h1>Qwen 3.8 27B: Why It's a Game Changer + Quant and Setup Guide</h1>
-<p class="meta">2026-08-16 · Local LLM · Güncellenmiş içerik</p>
-<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<p class="meta"><span class="badge">Local LLM</span><span>2026-08-16</span><span class="dot">·</span><span>Topluluk talebinden derlenen içerik</span></p>
+<button id="shareBtn" class="sharebtn">↗ Bağlantıyı kopyala</button>
 <h2>Neden &quot;oyun değiştirici&quot; deniyor?</h2>
 <p>Qwen 3.8 27B, 2026'nın en çok konuşulan açık modeli: <strong>27 milyar parametre</strong> ile tüketici donanımına sığıyor, ama 70B sınıfı modellerle yarışan kalite veriyor. r/LocalLLaMA'daki duyuru başlığı 600+ oyla haftanın en güçlü gönderisi oldu — ve tartışmaların ortak teması şu: <em>&quot;VRAM'i olan herkes için fable-tier'e en yakın açık model.&quot;</em></p>
 <h2>Quant seçimi (en önemli karar)</h2>
@@ -80,7 +47,7 @@ footer a{color:var(--muted)}
 --temp 1.0 --top-p 0.95</code></pre>
 <h2>Kimler için, kimler için değil?</h2>
 <ul><li>✅ <strong>İçin</strong>: 16-24GB VRAM'i olanlar; ajan işlerinde kaliteli açık model isteyenler; maliyet hassas kullanıcılar.</li><li>❌ <strong>Değil</strong>: 8GB VRAM altı (acı verir); %100 kapalı ekosistemde kalmak isteyenler; çok büyük kod tabanı bağlamı (&gt;32K) gereken işler.</li></ul>
-<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<div class="ad"></div>
 <footer>
 Cevap Noktası · <a href="https://cevapnokta.com/">Ana sayfa</a> · <a href="https://cevapnokta.com/sitemap.xml">Sitemap</a><br>
 Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
@@ -129,7 +96,7 @@ Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
     document.body.removeChild(ta)
   }
 
-  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele (kategori gruplu)
   var searchBox = document.getElementById('searchBox')
   var indexEl = document.getElementById('pageIndex')
   if (searchBox && indexEl) {
@@ -138,13 +105,31 @@ Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
     var listEl = document.getElementById('pageList')
     var render = function (filter) {
       var f = (filter || '').toLowerCase().trim()
-      var html = ''
-      pages.forEach(function (p) {
-        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
-        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
-          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      var filtered = pages.filter(function (p) {
+        if (!f) return true
+        return (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ') + ' ' + (p.category || '')).toLowerCase().indexOf(f) !== -1
       })
-      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+      if (!filtered.length) {
+        if (listEl) listEl.innerHTML = '<p style="color:var(--muted)">Sonuç yok.</p>'
+        return
+      }
+      var cats = []
+      filtered.forEach(function (p) {
+        if (cats.indexOf(p.category) === -1) cats.push(p.category)
+      })
+      var html = ''
+      cats.forEach(function (cat) {
+        var items = filtered.filter(function (p) { return p.category === cat })
+        html += '<div class="cat">' + escapeHtml(cat) + ' <span style="color:var(--border2)">' + items.length + '</span></div>'
+        items.forEach(function (p) {
+          html += '<div class="card">' +
+            '<div class="row" style="margin-top:0"><span class="badge">' + escapeHtml(p.category) + '</span></div>' +
+            '<a class="t" href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+            '<p class="s">' + escapeHtml(p.summary) + '</p>' +
+            '</div>'
+        })
+      })
+      if (listEl) listEl.innerHTML = html
     }
     searchBox.addEventListener('input', function () { render(searchBox.value) })
     render('')
