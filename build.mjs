@@ -29,7 +29,10 @@ function inline(s) {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, url) => {
+      const href = url.startsWith('/') ? config.siteUrl + url : url
+      return `<a href="${href}" rel="noopener">${text}</a>`
+    })
 }
 
 function mdToHtml(md) {
