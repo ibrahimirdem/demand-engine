@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Harness (dsh) Plugin Ecosystem: What the Community Actually Uses</title>
+<meta name="description" content="A curated, community-sourced map of real dsh plugins: GitHub connector, cost trackers, Telegram control, notifications, memory, model-behavior plugins — plus discovery sources and 3 safety rules before installing.">
+<meta name="keywords" content="dsh plugin, deepseek harness, github connector, token anxiety, engram, plugin marketplace">
+<link rel="canonical" href="https://cevapnokta.com/dsh-plugin-ecosystem-guide/">
+<meta property="og:title" content="DeepSeek Harness (dsh) Plugin Ecosystem: What the Community Actually Uses">
+<meta property="og:description" content="A curated, community-sourced map of real dsh plugins: GitHub connector, cost trackers, Telegram control, notifications, memory, model-behavior plugins — plus discovery sources and 3 safety rules before installing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cevapnokta.com/dsh-plugin-ecosystem-guide/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek Harness (dsh) Plugin Ecosystem: What the Community Actually Uses","description":"A curated, community-sourced map of real dsh plugins: GitHub connector, cost trackers, Telegram control, notifications, memory, model-behavior plugins — plus discovery sources and 3 safety rules before installing.","datePublished":"2026-08-16","inLanguage":"en"}</script>
+
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://cevapnokta.com/">← Cevap Noktası</a></div>
+<h1>DeepSeek Harness (dsh) Plugin Ecosystem: What the Community Actually Uses</h1>
+<p class="meta">2026-08-16 · DSH · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>Kısa cevap</h2>
+<p>DSH eklenti ekosistemi haftalar içinde patladı. Bu rehber, toplulukta <strong>gerçekten kullanılan ve konuşulan</strong> eklentileri kategori kategori toplar — hepsi açık kaynak, hepsi GitHub'da.</p>
+<h2>Kategoriler ve öne çıkanlar</h2>
+<h3>Verimlilik / Geliştirici akışı</h3>
+<div class="tblwrap"><table><thead><tr><th>Eklenti</th><th>Ne yapar</th><th>Kaynak</th></tr></thead><tbody><tr><td>dsh-github-connector</td><td>PR oluştur/incele/birleştir — sohbetten çıkmadan</td><td>github.com/kaziii/dsh-github-connector</td></tr><tr><td>dsh-find-plugin</td><td>Ajanın içinden eklenti keşfi</td><td>github.com/awesome-dsh-plugin/dsh-find-plugin</td></tr><tr><td>dsh-bridges</td><td>Claude Code/Codex/OpenCode projelerini dsh'ye köprüleme</td><td>github.com/yhlooo/dsh-bridges</td></tr></tbody></table></div>
+<h3>Maliyet / Fatura</h3>
+<div class="tblwrap"><table><thead><tr><th>Eklenti</th><th>Ne yapar</th><th>Kaynak</th></tr></thead><tbody><tr><td>dsh-token-anxiety</td><td>Görev başına maliyet + peak/off-peak göstergesi</td><td>npm: dsh-token-anxiety</td></tr><tr><td>dsh-plugin-cost-tracker</td><td>Token/ücret gerçek zamanlı takip</td><td>topluluk</td></tr></tbody></table></div>
+<h3>Bildirim / Uzaktan erişim</h3>
+<ul><li><strong>dsh-bell-notify</strong> — görev bitince sesli bildirim (github.com/Laplace-bit/dsh-bell-notify)</li><li><strong>Telegram kontrol eklentisi</strong> — harness'ı Telegram'dan yönetme (r/DeepSeek'te duyuruldu)</li></ul>
+<h3>Öğrenme / Bellek</h3>
+<ul><li><strong>Engram</strong> — FSRS planlamalı öğrenme döngüsü, 8 harness destekli (github.com/nagisanzenin/engram)</li><li><strong>dsh-memory</strong> — MEMORY.md/USER.md tabanlı bellek</li><li>Karşılaştırma için: <a href="https://cevapnokta.com/ai-memory-systems-compared/" rel="noopener">AI bellek sistemleri rehberimiz</a></li></ul>
+<h3>Model davranışı</h3>
+<ul><li><strong>dsh-anchored-standard</strong> — &quot;minimal preset ile başlat, sonra tam araçları aç&quot; deseni; V4 Pro'nun güçlü modunu tetiklediği toplulukta raporlanıyor. Kurulum ve risk notları için bağlı gönderileri okuyun.</li></ul>
+<h2>Nereden keşfedilir?</h2>
+<ol><li><strong>GitHub konusu</strong>: github.com/topics/dsh-plugin (ham liste; alakasız etiketli projeler de var)</li><li><strong>Küratörlü dizin</strong>: dshplugin.online (kategorili, aramalı)</li><li><strong>Harness içinden</strong>: dsh-find-plugin eklentisi ile ajana &quot;şu yetenek için eklenti bul&quot; diyebilirsin</li></ol>
+<h2>Kurulum öncesi 3 güvenlik kuralı</h2>
+<ol><li><strong>Kaynak kodu oku</strong> — eklenti, harness'ınla aynı süreçte çalışır; <code>dsh plugin add</code> öncesi repoya bak</li><li><strong>Commit sabitle</strong>: <code>dsh plugin --profile &lt;ad&gt; add github:sahip/repo#&lt;sha&gt;</code> — başıboş main değil</li><li><strong>Ayrıcalıkları sorgula</strong>: dosya sistemine/ağa tam erişim isteyen eklentide ne yaptığına bak</li></ol>
+<blockquote>Bu sayfa, topluluğun canlı tartışmalarından derlenir; eklenti kalitesi ve güvenliği için her bağlantıyı kendiniz doğrulayın.</blockquote>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+Cevap Noktası · <a href="https://cevapnokta.com/">Ana sayfa</a> · <a href="https://cevapnokta.com/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2TB Open Models: What They Really Mean and Who Can Actually Run Them</title>
+<meta name="description" content="The honest math of 2TB-parameter open models: quantized sizes, the hardware that actually runs them, and why 27B-70B quants or MoE models are the sane choice for most people.">
+<meta name="keywords" content="2tb model, open weights, multi gpu, h100, quantization, iq2, moe">
+<link rel="canonical" href="https://cevapnokta.com/2tb-open-models-guide/">
+<meta property="og:title" content="2TB Open Models: What They Really Mean and Who Can Actually Run Them">
+<meta property="og:description" content="The honest math of 2TB-parameter open models: quantized sizes, the hardware that actually runs them, and why 27B-70B quants or MoE models are the sane choice for most people.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cevapnokta.com/2tb-open-models-guide/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2TB Open Models: What They Really Mean and Who Can Actually Run Them","description":"The honest math of 2TB-parameter open models: quantized sizes, the hardware that actually runs them, and why 27B-70B quants or MoE models are the sane choice for most people.","datePublished":"2026-08-16","inLanguage":"en"}</script>
+
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://cevapnokta.com/">← Cevap Noktası</a></div>
+<h1>2TB Open Models: What They Really Mean and Who Can Actually Run Them</h1>
+<p class="meta">2026-08-16 · Local LLM · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>Kısa cevap</h2>
+<p>2TB parametreli açık modeller <strong>ev kullanıcısı donanımı için değildir</strong> — ama quantizasyon sayesinde düşünüldüğü kadar uzak da değillerdir. Bu rehber, gerçekte kimin çalıştırabileceğini ve &quot;büyük model meraklısı&quot; için mantıklı yolları anlatır.</p>
+<h2>Sayıların gerçeği</h2>
+<div class="tblwrap"><table><thead><tr><th>Quant</th><th>Yaklaşık boyut</th><th>Gereken birleşik bellek</th></tr></thead><tbody><tr><td>FP16/BF16 (ham)</td><td>~4 TB</td><td>4-8 TB VRAM (8×H100/B200 sınıfı)</td></tr><tr><td>Q8</td><td>~2 TB</td><td>2-4 TB</td></tr><tr><td>Q4</td><td>~1 TB</td><td>1-2 TB</td></tr><tr><td>IQ3/IQ2</td><td>~600-700 GB</td><td>700 GB+ (hâlâ sunucu sınıfı)</td></tr></tbody></table></div>
+<p>Yani &quot;2TB model&quot; ifadesi <strong>ham ağırlık boyutunu</strong> anlatır; pratikte herkes quantize eder.</p>
+<h2>Kimler gerçekten çalıştırıyor?</h2>
+<ul><li><strong>Sunucu kümeleri</strong>: 8×H100/H200 veya AMD MI300X düğümleri; GGUF split ile çoklu GPU</li><li><strong>CPU + büyük RAM</strong>: 1TB+ RAM'li çift soket sunucular (EPYC) — yavaş ama çalışır (tok/s tek haneli)</li><li><strong>Bulut kiralama</strong>: saatlik A100/H100 kümeleri — 2TB model için bile deneme maliyeti kabul edilebilir olabiliyor</li></ul>
+<h2>Ev kullanıcısı için dürüst alternatifler</h2>
+<ul><li><strong>27B-70B quantize modeller</strong> gerçek işlerin çoğunu çözer (<a href="https://cevapnokta.com/qwen-27b-model-guide/" rel="noopener">Qwen 27B rehberimize bakın</a>) — 2TB'ın günlük kullanımda verdiği şeyin %90'ı</li><li><strong>MoE mimarileri</strong> (aktif parametre küçük): toplam parametre büyük görünür ama çıkarım maliyeti çok daha düşüktür — &quot;büyük model&quot; hissini makul donanımla verir</li><li><strong>API üzerinden dene</strong>: büyük açık modeli önce barındırılan uçtan kullan, gerçekten işine yaradığını görürsen donanıma yatır</li></ul>
+<h2>Deneysen bile önce şunları bil</h2>
+<ol><li><strong>Bağlam hızı</strong>: 2TB modelde prompt işleme, üretimden çok daha pahalıdır — uzun bağlam pratik değildir</li><li><strong>Quant kalite kaybı</strong>: IQ2/IQ3 seviyelerinde küçük modellerin Q8'inden kötü olabilir — &quot;büyük ama çok ezilmiş&quot; model her zaman &quot;orta ama sağlam&quot; modeli yenmez</li><li><strong>Toplam maliyet</strong>: kümeyi satın almak yerine kiralama + API, merak aşamasında her zaman daha ucuzdur</li></ol>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+Cevap Noktası · <a href="https://cevapnokta.com/">Ana sayfa</a> · <a href="https://cevapnokta.com/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>

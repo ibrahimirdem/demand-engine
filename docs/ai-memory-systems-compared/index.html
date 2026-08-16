@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open-Source AI Memory Systems for Agents Compared (2026)</title>
+<meta name="description" content="Letta, Memorix, dsh-memory, Engram and friends compared: layered memory vs file-based context vs knowledge graphs — with an honest decision tree for dsh, Claude Code and Codex users.">
+<meta name="keywords" content="ai memory, knowledge graph, memgpt, letta, dsh-memory, engram, agents">
+<link rel="canonical" href="https://cevapnokta.com/ai-memory-systems-compared/">
+<meta property="og:title" content="Open-Source AI Memory Systems for Agents Compared (2026)">
+<meta property="og:description" content="Letta, Memorix, dsh-memory, Engram and friends compared: layered memory vs file-based context vs knowledge graphs — with an honest decision tree for dsh, Claude Code and Codex users.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cevapnokta.com/ai-memory-systems-compared/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Open-Source AI Memory Systems for Agents Compared (2026)","description":"Letta, Memorix, dsh-memory, Engram and friends compared: layered memory vs file-based context vs knowledge graphs — with an honest decision tree for dsh, Claude Code and Codex users.","datePublished":"2026-08-16","inLanguage":"en"}</script>
+
+<style>
+:root{--bg:#0f1117;--card:#1a1e29;--text:#e8eaf0;--muted:#9aa3b5;--accent:#4f8cff;--border:#2a3040}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 72px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:8px 0;line-height:1.25}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-size:1.25rem;margin:28px 0 10px;padding-top:8px}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:6px 0}
+code{background:#12151d;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.9em}
+pre{background:#12151d;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{border:0;padding:0;background:none;font-size:.85rem;line-height:1.5}
+blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{white-space:normal}
+th{background:var(--card);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.ad{background:#12151d;border:1px dashed #2a3040;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#4a5264;font-size:.78rem;margin:24px 0;padding:10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:56px;line-height:1.8}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+.card a{color:var(--accent)}
+.sharebtn{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.85rem;cursor:pointer;margin:0 0 24px}
+.sharebtn:hover{border-color:var(--accent)}
+.searchbar{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 16px;font-size:1rem;margin:16px 0 24px}
+.searchbar:focus{outline:none;border-color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.tool label{display:block;color:var(--muted);font-size:.85rem;margin:12px 0 4px}
+.tool input,.tool select{width:100%;background:#12151d;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;font-size:1rem}
+.tool .result{font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:16px;min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="https://cevapnokta.com/">← Cevap Noktası</a></div>
+<h1>Open-Source AI Memory Systems for Agents Compared (2026)</h1>
+<p class="meta">2026-08-16 · AI Araçları · Güncellenmiş içerik</p>
+<button id="shareBtn" class="sharebtn">Bağlantıyı kopyala</button>
+<h2>Kısa cevap</h2>
+<p>Evet, var — ama tek bir &quot;kazanan&quot; yok. Ajanlar için bellek sistemleri 2026'da üç aileye ayrılıyor: <strong>katmanlı bellek</strong> (MemGPT tarzı), <strong>dosya tabanlı bağlam</strong> (MEMORY.md/USER.md tarzı) ve <strong>bilgi grafiği</strong> yaklaşımları. Hangi açık kaynak projenin sana uyduğu, hangi harness'ı kullandığına bağlı.</p>
+<h2>Açık kaynak seçenekler (topluluktan doğrulanmış)</h2>
+<div class="tblwrap"><table><thead><tr><th>Proje</th><th>Yaklaşım</th><th>Harness desteği</th><th>Not</th></tr></thead><tbody><tr><td><strong>Letta (MemGPT)</strong></td><td>Katmanlı bellek + araçlar</td><td>Kendi ajan framework'ü, API</td><td>En olgun; ama kendi ekosistemine bağlı</td></tr><tr><td><strong>Memorix</strong></td><td>Redis tabanlı hiyerarşik bellek</td><td>Claude Code başta</td><td>Hafif, hızlı kurulum</td></tr><tr><td><strong>dsh-memory</strong></td><td>MEMORY.md/USER.md dosya tabanlı</td><td>dsh</td><td>Hermes-agent portu; en basit seçenek</td></tr><tr><td><strong>Engram</strong></td><td>FSRS planlamalı öğrenme döngüsü</td><td>dsh + 7 harness daha</td><td>&quot;Ajanı değil seni eğitir&quot; yaklaşımı</td></tr><tr><td><strong>primordial-soup</strong></td><td>Çarpışma tabanlı bellek adaptörü</td><td>dsh</td><td>Deneysel, ilginç mimari</td></tr><tr><td><strong>mindspace</strong></td><td>Oturum izole düzenlenebilir bellek</td><td>dsh</td><td>Basit ve pratik</td></tr><tr><td><strong>Obsidian + grafik eklentileri</strong></td><td>Manuel bilgi grafiği</td><td>Harness bağımsız</td><td>Ajan entegrasyonu yok, elle yönetilir</td></tr></tbody></table></div>
+<h2>&quot;Bilgi grafiği&quot; istiyorsan gerçekçi beklenti</h2>
+<p>Gerçek grafik tabanlı ajan belleği (düğümler + ilişkiler + provenance) hâlâ <strong>olgunlaşmamış</strong> alan. Neo4j/grafik veritabanı üzerine kurulan projeler var ama kurulum yükü ağır ve ajanlara giriş katmanı (MCP/araç) hâlâ ince. 2026'da pratik çoğunluk <strong>dosya tabanlı katmanlama</strong> kullanıyor: basit, taşınabilir, her harness'ta çalışıyor.</p>
+<h2>Karar ağacı</h2>
+<ul><li><strong>dsh kullanıyorsan</strong>: <code>dsh-memory</code> ile başla (MEMORY.md/USER.md) — 10 dakikada kurulur; ihtiyaç büyürse Engram'ı öğrenme katmanı olarak ekle.</li><li><strong>Claude Code/Codex'teysen</strong>: Memorix veya Letta'nın API modunu dene.</li><li><strong>Harness bağımsız + maksimum kontrol</strong>: kendi <code>AGENTS.md</code> + <code>memory/</code> klasörü disiplini — en az sürprizli yol.</li></ul>
+<blockquote>Not: &quot;Unutkanlık&quot; probleminin büyük kısmı bellek sisteminden değil, <strong>kompaktlama politikasından</strong> gelir. dsh'de minimal preset'in RL kompozisyonu, uzun oturumlarda bağlam tutarlılığını bellek eklentisinden daha çok etkiler.</blockquote>
+<div class="ad">[REKLAM ALANI — banner 728x90 / 300x250]</div>
+<footer>
+Cevap Noktası · <a href="https://cevapnokta.com/">Ana sayfa</a> · <a href="https://cevapnokta.com/sitemap.xml">Sitemap</a><br>
+Bu sayfadaki bilgiler bilgilendirme amaçlıdır.
+</footer>
+</div>
+<!-- reklam script: config.json > adScript alanına yapıştırılır -->
+<script>// Demand Engine frontend (satır içi gömülür — harici istek yok)
+(function () {
+  'use strict'
+
+  // 1) Kanal ölçümü: arka plana /api/hit ping'i (sunucu yoksa sessizce geçer)
+  var page = location.pathname.replace(/\/$/, '') || '/'
+  var qs = new URLSearchParams(location.search)
+  var utm = qs.get('utm_source') || qs.get('source') || 'direct'
+  try {
+    fetch('/api/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: page, utm_source: utm, referrer: document.referrer }),
+      keepalive: true,
+    }).catch(function () {})
+  } catch (e) {}
+
+  // 2) Paylaş butonu: sayfanın kanal etiketli linkini panoya kopyalar
+  var shareBtn = document.getElementById('shareBtn')
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?utm_source=' + encodeURIComponent(utm)
+      var done = function () {
+        shareBtn.textContent = 'Link kopyalandı ✓'
+        setTimeout(function () { shareBtn.textContent = 'Bağlantıyı kopyala' }, 1600)
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done() })
+      } else { fallbackCopy(url); done() }
+    })
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (e) {}
+    document.body.removeChild(ta)
+  }
+
+  // 3) Hub arama: sayfa dizini + arama kutusu varsa filtrele
+  var searchBox = document.getElementById('searchBox')
+  var indexEl = document.getElementById('pageIndex')
+  if (searchBox && indexEl) {
+    var pages = []
+    try { pages = JSON.parse(indexEl.textContent) } catch (e) {}
+    var listEl = document.getElementById('pageList')
+    var render = function (filter) {
+      var f = (filter || '').toLowerCase().trim()
+      var html = ''
+      pages.forEach(function (p) {
+        if (f && (p.title + ' ' + p.summary + ' ' + (p.keywords || []).join(' ')).toLowerCase().indexOf(f) === -1) return
+        html += '<div class="card"><a href="' + p.url + '">' + escapeHtml(p.title) + '</a>' +
+          '<p style="color:var(--muted);font-size:.85rem;margin-top:6px">' + escapeHtml(p.summary) + '</p></div>'
+      })
+      if (listEl) listEl.innerHTML = html || '<p style="color:var(--muted)">Sonuç yok.</p>'
+    }
+    searchBox.addEventListener('input', function () { render(searchBox.value) })
+    render('')
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+})()
+</script>
+</body>
+</html>
